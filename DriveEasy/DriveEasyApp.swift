@@ -1,32 +1,29 @@
-//
-//  DriveEasyApp.swift
-//  DriveEasy
-//
-//  Created by Rashid Alshehhi on 21/10/2026.
-//
-
 import SwiftUI
-import SwiftData
+import UserNotifications
 
 @main
 struct DriveEasyApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
-
+    // Read the dark mode
+    @AppStorage("isDarkMode") private var isDarkMode = false
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainTabView()
+                .preferredColorScheme(isDarkMode ? .dark : .light)
+                .onAppear {
+                    requestNotificationPermission()
+                }
         }
-        .modelContainer(sharedModelContainer)
+    }
+    
+    // notification
+    private func requestNotificationPermission() {
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in
+            if granted {
+                print("Notifications permission granted.")
+            } else if let error = error {
+                print("Error requesting notifications: \(error.localizedDescription)")
+            }
+        }
     }
 }

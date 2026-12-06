@@ -9,6 +9,10 @@ struct MainTabView: View {
                 HomeView(selectedTab: $selectedTab)
             } else if selectedTab == 1 {
                 CatalogeListView(selectedTab: $selectedTab)
+            } else if selectedTab == 2 {
+                SearchView(selectedTab: $selectedTab)
+            } else if selectedTab == 3 {
+                ProfileView(selectedTab: $selectedTab)
             }
         }
     }
